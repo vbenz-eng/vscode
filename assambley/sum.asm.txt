@@ -1,0 +1,28 @@
+default rel
+
+global main
+extern printf
+
+section .data
+    nameMsg db "Name: Benedict Obura", 10, 0
+    resultMsg db "Sum = %d", 10, 0
+
+section .text
+main:
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+
+    lea rcx, [rel nameMsg]
+    call printf
+
+    mov eax, 172
+    add eax, 21
+    mov edx, eax
+    lea rcx, [rel resultMsg]
+    call printf
+
+    xor eax, eax
+    add rsp, 32
+    pop rbp
+    ret

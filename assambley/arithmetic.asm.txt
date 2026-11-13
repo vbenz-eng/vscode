@@ -1,0 +1,27 @@
+
+default rel
+
+section .data
+    result dd 0
+    message db "Result = %d", 10, 0
+
+section .text
+    global main
+    extern printf
+
+main:
+    sub rsp, 40
+
+    mov eax, 12       ; First value
+    add eax, 8        ; EAX = 20
+    sub eax, 5        ; EAX = 15
+
+    mov [result], eax ; Store result in memory
+
+    lea rcx, [rel message]
+    mov edx, [rel result]
+    call printf
+
+    xor eax, eax      ; Return 0
+    add rsp, 40
+    ret
