@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Python in HTML</title>
+</head>
+<body>
+    <h1>Hello, {{name}}!</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="name">Your name:</label>
+        <input id="name" type="text" name="name" placeholder="Enter your name">
+        <button type="submit">Greet</button>
+    </form>
+   
+    <ul>
+        {%for num in numbers%}
+            <li>{{num}}</li>
+        {%endfor%}
+    </ul>
+    {%if is_logged_in%}
+        <p>Welcome back {{name}}!</p>
+    {%else%}
+        <p>Please log in.</p>
+    {%endif%}
+    <h1><a href="{% url 'next' %}">Click me {{name}}</a></h1>
+</body>
+</html>

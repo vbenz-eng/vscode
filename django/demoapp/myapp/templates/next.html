@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <label for="random_num">Pick any random number (0-9)</label>
+        <input type="text" id="random_num" name="random_num" placeholder="Random Number">
+        <button type="submit">Select</button>
+    </form>
+
+    {% if random_num %}
+        <p>You selected: {{ random_num }}</p>
+    {% endif %}
+
+    <p><a href="{% url 'home' %}">Go back home</a></p>
+</body>
+</html>
